@@ -3,626 +3,378 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Graziele Silva | Portfólio — Análise de Dados</title>
+  <meta name="theme-color" content="#121318" />
+  <meta name="description" content="Portfólio de Graziele Silva — Análise de Dados, Power BI, Python, SQL e Excel." />
+  <title>Graziele Silva | Portfólio de Análise de Dados</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
     :root {
-      --bg-main: #121318;
-      --bg-card: #1a1c23;
-      --bg-card-hover: #21242e;
-      --border-subtle: rgba(192, 132, 252, 0.16);
-      --border-hover: rgba(192, 132, 252, 0.45);
-      --lilac: #c084fc;
-      --lilac-soft: rgba(192, 132, 252, 0.12);
-      --pink-accent: #e879f9;
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
+      --bg: #121318;
+      --surface: #191b23;
+      --surface-2: #1e2029;
+      --surface-3: #252834;
+      --border: rgba(192, 132, 252, .15);
+      --border-strong: rgba(192, 132, 252, .38);
+      --accent: #c084fc;
+      --accent-light: #d8b4fe;
+      --accent-soft: rgba(192, 132, 252, .11);
+      --text: #f3f4f6;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --success: #86c9a3;
+      --radius: 18px;
+      --content: 1080px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .22);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.6;
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(192,132,252,.10), transparent 38%),
+        var(--bg);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--content), calc(100% - 44px)); margin: 0 auto; }
 
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 48px 24px 64px;
+    /* Navegação */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18,19,24,.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
     }
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -.04em;
+      font-size: 1.08rem;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .86rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--accent-light); }
 
-    /* Hero / Cabeçalho */
-    header {
-      text-align: center;
-      padding: 36px 24px;
-      background: linear-gradient(145deg, #181a22 0%, #13141a 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      margin-bottom: 40px;
+    /* Apresentação */
+    .hero {
       position: relative;
       overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 42px;
+      padding: clamp(30px, 6vw, 66px);
+      margin: 42px 0 76px;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(29,30,40,.98), rgba(20,21,28,.98));
+      box-shadow: var(--shadow);
     }
-
-    header::before {
+    .hero::before {
       content: "";
       position: absolute;
-      top: -80px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 380px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(192, 132, 252, 0.18) 0%, transparent 70%);
+      width: 420px;
+      height: 420px;
+      right: -180px;
+      top: -230px;
+      background: radial-gradient(circle, rgba(192,132,252,.18), transparent 68%);
       pointer-events: none;
     }
-
-    .avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--lilac);
-      box-shadow: 0 0 24px rgba(192, 132, 252, 0.25);
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--lilac);
-      margin-bottom: 16px;
-    }
-
-    .bio {
-      max-width: 680px;
-      margin: 0 auto 24px;
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-link {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 9px;
+      color: var(--accent-light);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.2; }
+    h1 {
+      font-size: clamp(2.45rem, 6vw, 4.2rem);
+      letter-spacing: -.065em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-role {
+      color: var(--accent-light);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero-copy {
+      max-width: 620px;
+      color: #b6b7c2;
+      font-size: 1rem;
+      margin-bottom: 27px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 17px;
       border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: var(--accent-soft);
       text-decoration: none;
-      color: var(--text-primary);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      transition: all 0.2s ease;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
     }
-
-    .btn-link:hover {
-      border-color: var(--lilac);
-      background-color: var(--lilac-soft);
-      transform: translateY(-2px);
+    .button:hover { transform: translateY(-2px); background: rgba(192,132,252,.18); border-color: var(--accent); }
+    .button.primary { background: var(--accent); color: #17131d; border-color: var(--accent); }
+    .button.primary:hover { background: var(--accent-light); }
+    .hero-photo-wrap { display: flex; justify-content: center; position: relative; }
+    .hero-photo-ring {
+      width: min(240px, 100%);
+      aspect-ratio: 1;
+      padding: 7px;
+      border: 1px solid rgba(192,132,252,.55);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(192,132,252,.20), rgba(192,132,252,.02));
+      box-shadow: 0 0 55px rgba(192,132,252,.12);
     }
-
-    .btn-link i {
-      color: var(--lilac);
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-3);
+    }
+    .photo-note {
+      position: absolute;
+      bottom: 4px;
+      right: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #20212a;
+      color: var(--accent-light);
+      font-size: .76rem;
+      font-weight: 600;
     }
 
     /* Seções */
-    section {
-      margin-bottom: 44px;
+    section { margin-bottom: 76px; }
+    .section-heading { margin-bottom: 25px; }
+    .section-kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .72rem;
+      font-weight: 700;
+      margin-bottom: 7px;
     }
+    .section-title { font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.045em; }
+    .section-description { color: var(--muted); margin-top: 8px; max-width: 680px; font-size: .94rem; }
 
-    .section-header {
+    /* Sobre */
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .panel {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 25px;
+    }
+    .about-text { color: #b9bac4; font-size: .96rem; }
+    .about-text p + p { margin-top: 13px; }
+    .focus-list { display: grid; gap: 13px; margin-top: 3px; }
+    .focus-item { display: flex; align-items: flex-start; gap: 12px; color: #c7c7d0; font-size: .9rem; }
+    .focus-item i { color: var(--accent); margin-top: 5px; width: 17px; text-align: center; }
+
+    /* Tecnologias */
+    .tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .tech-card {
+      min-height: 104px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      gap: 13px;
+      padding: 17px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
     }
+    .tech-card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--surface-2); }
+    .tech-icon { color: var(--accent); font-size: 1.55rem; width: 27px; text-align: center; }
+    .tech-card strong { display: block; font-size: .91rem; }
+    .tech-card small { color: var(--subtle); font-size: .75rem; }
 
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-title i {
-      color: var(--lilac);
-      font-size: 1.1rem;
-    }
-
-    /* Ferramentas e Tecnologias */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .skill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-
-    .skill-badge:hover {
-      border-color: var(--border-hover);
-      background-color: var(--bg-card-hover);
-      transform: translateY(-2px);
-    }
-
-    .skill-badge i,
-    .skill-badge svg {
-      font-size: 1.2rem;
-      width: 20px;
-      height: 20px;
-      color: var(--lilac);
-    }
-
-    /* Grid de Dashboards Power BI (com imagem) */
-    .dashboards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    .dash-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.25s ease;
-    }
-
-    .dash-card:hover {
-      border-color: var(--border-hover);
-      background-color: var(--bg-card-hover);
-      transform: translateY(-4px);
-    }
-
-    .dash-thumb {
-      width: 100%;
-      height: 175px;
-      background-color: #0e0f13;
-      border-bottom: 1px solid var(--border-subtle);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .dash-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .dash-card:hover .dash-thumb img {
-      transform: scale(1.03);
-    }
-
-    .dash-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .dash-body h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text-primary);
-    }
-
-    .dash-body p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-      flex: 1;
-    }
-
-    /* Grid de Projetos de Dados (estilo original) */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
+    /* Projetos */
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .project-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.25s ease;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform .23s ease, border-color .23s ease, box-shadow .23s ease;
     }
-
-    .project-card:hover {
-      border-color: var(--border-hover);
-      background-color: var(--bg-card-hover);
-      transform: translateY(-3px);
+    .project-card:hover { transform: translateY(-5px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .project-image {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #101116;
+      border-bottom: 1px solid var(--border);
     }
-
-    .project-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+    .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .project-card:hover .project-image img { transform: scale(1.035); }
+    .image-label {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: var(--accent-light);
+      background: rgba(18,19,24,.88);
+      border: 1px solid var(--border);
+      font-size: .7rem;
+      font-weight: 700;
     }
-
-    .project-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background-color: var(--lilac-soft);
-      color: var(--lilac);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-    }
-
-    .project-card h3 {
-      font-size: 1.08rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .project-card p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
+    .project-content { padding: 22px; }
+    .project-meta { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: .75rem; font-weight: 700; margin-bottom: 9px; }
+    .project-content h3 { font-size: 1.16rem; margin-bottom: 9px; }
+    .project-content p { color: var(--muted); font-size: .88rem; min-height: 70px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 17px 0 19px; }
     .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--lilac-soft);
-      color: var(--lilac);
+      padding: 5px 9px;
+      border-radius: 7px;
+      color: #d7b5f6;
+      background: var(--accent-soft);
+      font-size: .72rem;
+      font-weight: 600;
     }
-
-    .card-link {
+    .project-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--lilac);
+      gap: 8px;
+      color: var(--accent-light);
+      font-size: .86rem;
+      font-weight: 700;
       text-decoration: none;
-      margin-top: auto;
     }
+    .project-link:hover { color: #fff; }
+    .project-link i { font-size: .75rem; }
 
-    .card-link:hover {
-      text-decoration: underline;
+    /* Outros projetos */
+    .mini-projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .mini-card {
+      display: flex;
+      gap: 15px;
+      padding: 21px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: border-color .2s ease, transform .2s ease;
     }
+    .mini-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+    .mini-icon {
+      flex: 0 0 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+    .mini-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .mini-card p { color: var(--muted); font-size: .84rem; margin-bottom: 12px; }
 
     /* Formação */
-    .edu-grid {
+    .education-list { display: grid; gap: 13px; }
+    .education-item {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .edu-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      grid-template-columns: 45px 1fr;
+      gap: 15px;
+      padding: 20px;
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      background: var(--surface);
     }
-
-    .edu-card h3 {
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 4px;
+    .education-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
     }
+    .education-item h3 { font-size: .98rem; margin-bottom: 4px; }
+    .education-item strong { display: block; color: var(--accent-light); font-size: .85rem; font-weight: 600; }
+    .education-item p { color: var(--subtle); font-size: .8rem; margin-top: 4px; }
 
-    .edu-card span {
-      display: block;
-      font-size: 0.86rem;
-      color: var(--lilac);
-      font-weight: 500;
-    }
-
-    .edu-card small {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-
-    footer {
+    /* Contato e rodapé */
+    .contact-panel {
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
+      padding: clamp(28px, 5vw, 48px);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(192,132,252,.10), rgba(25,27,35,.96) 55%);
     }
+    .contact-panel p { max-width: 560px; margin: 12px auto 22px; color: var(--muted); }
+    .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    footer {
+      padding: 25px 0 35px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      text-align: center;
+      color: var(--subtle);
+      font-size: .8rem;
+    }
+    footer span { color: var(--accent-light); }
 
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 28px; margin-top: 25px; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-photo-wrap { grid-row: 1; }
+      .hero-photo-ring { width: 175px; }
+      .photo-note { right: calc(50% - 125px); }
+      .about-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 600px) {
-      h1 {
-        font-size: 1.65rem;
-      }
-      .container {
-        padding: 28px 16px 48px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- Cabeçalho / Apresentação -->
-    <header>
-      <img
-        src="https://github.com/Grazidev4.png"
-        alt="Foto de Graziele Silva"
-        class="avatar"
-      />
-      <h1>Graziele Silva</h1>
-      <p class="subtitle">Análise de Dados | Python • SQL • Excel • Power BI</p>
-      <p class="bio">
-        Estudante de Análise e Desenvolvimento de Sistemas e participante de Análise de Dados na
-        Generation Brasil. Em transição de carreira para a área de dados, transformando informações
-        brutas em análises claras e soluções práticas.
-      </p>
-
-      <div class="social-links">
-        <a href="https://github.com/Grazidev4" target="_blank" rel="noopener noreferrer" class="btn-link">
-          <i class="fa-brands fa-github"></i> GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/grazielle-silva-santos" target="_blank" rel="noopener noreferrer" class="btn-link">
-          <i class="fa-brands fa-linkedin"></i> LinkedIn
-        </a>
-        <a href="mailto:grazielle.santos.dados@gmail.com" class="btn-link">
-          <i class="fa-solid fa-envelope"></i> E-mail
-        </a>
-      </div>
-    </header>
-
-    <!-- Ferramentas e Tecnologias (com ícones) -->
-    <section>
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-toolbox"></i> Ferramentas e Tecnologias</h2>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-badge">
-          <i class="fa-solid fa-chart-column"></i> Power BI
-        </div>
-        <div class="skill-badge">
-          <i class="fa-solid fa-file-excel"></i> Excel
-        </div>
-        <div class="skill-badge">
-          <i class="devicon-python-plain"></i> Python
-        </div>
-        <div class="skill-badge">
-          <i class="devicon-pandas-plain"></i> Pandas
-        </div>
-        <div class="skill-badge">
-          <i class="fa-solid fa-database"></i> SQL
-        </div>
-        <div class="skill-badge">
-          <i class="devicon-git-plain"></i> Git
-        </div>
-        <div class="skill-badge">
-          <i class="devicon-github-original"></i> GitHub
-        </div>
-        <div class="skill-badge">
-          <i class="devicon-linux-plain"></i> Linux
-        </div>
-      </div>
-    </section>
-
-    <!-- Dashboards em Power BI -->
-    <section>
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Dashboards em Power BI</h2>
-        <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
-          Ver repositório completo <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-
-      <div class="dashboards-grid">
-        <!-- Dashboard 1: Streaming -->
-        <article class="dash-card">
-          <div class="dash-thumb">
-            <img src="streaming.png" alt="Dashboard Análise de Consumo — Plataforma de Streaming" />
-          </div>
-          <div class="dash-body">
-            <h3>Análise de Consumo — Streaming</h3>
-            <p>
-              Painel estatístico sobre comportamento de assinantes (55 mil sessões), analisando tempo
-              médio, mediana, desvio padrão e audiência por dispositivo, plano e gênero.
-            </p>
-            <div class="tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Estatística</span>
-            </div>
-            <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
-              Ver análise e documentação <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Dashboard 2: Brasil em Rota -->
-        <article class="dash-card">
-          <div class="dash-thumb">
-            <img src="brasil-em-rota.png" alt="Dashboard Brasil em Rota — Análise de Desempenho Turístico" />
-          </div>
-          <div class="dash-body">
-            <h3>Brasil em Rota — Desempenho Turístico</h3>
-            <p>
-              Monitoramento de receita (R$ 2 Mi), volume de visitas (42 mil) e índice de satisfação
-              por região, com blocos executivos de diagnóstico e recomendações estratégicas.
-            </p>
-            <div class="tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Storytelling</span>
-            </div>
-            <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
-              Ver análise e documentação <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Dashboard 3: Livraria Horizonte -->
-        <article class="dash-card">
-          <div class="dash-thumb">
-            <img src="livraria.png" alt="Dashboard Livraria Horizonte — Análise do Catálogo de Livros" />
-          </div>
-          <div class="dash-body">
-            <h3>Livraria Horizonte — Catálogo de Livros</h3>
-            <p>
-              Análise de precificação média (R$ 23,64), categorização entre obras recentes e clássicas,
-              composição por gênero pós-2010 e ranking de títulos acima de R$ 15,00.
-            </p>
-            <div class="tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Filtros Visuais</span>
-            </div>
-            <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
-              Ver análise e documentação <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Projetos de Dados & Automação -->
-    <section>
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-folder-open"></i> Projetos em Excel & Python</h2>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Projeto 1: GoInvest -->
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <div class="project-icon">
-                <i class="fa-solid fa-chart-line"></i>
-              </div>
-            </div>
-            <h3>GoInvest — Planejador de Investimentos</h3>
-            <p>
-              Planilha interativa em Excel para simulação de patrimônio e dividendos em FIIs, usando
-              funções financeiras (VF), PROCV com chave composta e gráficos dinâmicos por perfil.
-            </p>
-          </div>
-          <div>
-            <div class="tags">
-              <span class="tag">Excel</span>
-              <span class="tag">Modelagem Financeira</span>
-              <span class="tag">PROCV & VF</span>
-            </div>
-            <a href="https://github.com/Grazidev4/GoInvest" target="_blank" rel="noopener noreferrer" class="card-link">
-              Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Projeto 2: Gerenciador de Despesas Python -->
-        <article class="project-card">
-          <div>
-            <div class="project-top">
-              <div class="project-icon">
-                <i class="fa-brands fa-python"></i>
-              </div>
-            </div>
-            <h3>Controle Financeiro & Categorização (Python)</h3>
-            <p>
-              Aplicação desenvolvida em Python para registro, consolidação por categoria e cálculo de
-              indicadores de despesas pessoais, com armazenamento estruturado em JSON.
-            </p>
-          </div>
-          <div>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">JSON</span>
-              <span class="tag">Lógica & Estruturação</span>
-            </div>
-            <a href="https://github.com/Grazidev4" target="_blank" rel="noopener noreferrer" class="card-link">
-              Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Formação -->
-    <section>
-      <div class="section-header">
-        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Formação</h2>
-      </div>
-
-      <div class="edu-grid">
-        <div class="edu-card">
-          <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
-          <span>UniCesumar</span>
-          <small>Em andamento • Previsão de conclusão: 12/2028</small>
-        </div>
-        <div class="edu-card">
-          <h3>Bootcamp — Análise de Dados</h3>
-          <span>Generation Brasil</span>
-          <small>SQL, Python, Excel, Power BI e Projetos Práticos</small>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>Desenvolvido por Graziele Silva • Portfólio de Análise de Dados</p>
-    </footer>
-  </div>
-
-</body>
-</html>
+      .container { width: min(100% - 30px, var(--content)); }
+      .nav-inner { min-height: 60px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .75rem; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      .hero { padding: 30px 20px; border-radius
