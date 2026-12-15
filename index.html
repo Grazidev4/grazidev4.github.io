@@ -1,204 +1,628 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grazielle Silva | Portfólio de Análise de Dados</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graziele Silva | Portfólio — Análise de Dados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
   <style>
     :root {
-      --bg: #121318;
-      --card: #1c1e26;
-      --card-hover: #242731;
-      --border: #2e3240;
-      --text: #f4f4f6;
-      --muted: #a1a6b8;
+      --bg-main: #121318;
+      --bg-card: #1a1c23;
+      --bg-card-hover: #21242e;
+      --border-subtle: rgba(192, 132, 252, 0.16);
+      --border-hover: rgba(192, 132, 252, 0.45);
       --lilac: #c084fc;
-      --lilac-strong: #a855f7;
-      --lilac-soft: rgba(192, 132, 252, 0.14);
+      --lilac-soft: rgba(192, 132, 252, 0.12);
+      --pink-accent: #e879f9;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 920px; margin: 0 auto; }
 
-    /* Cabeçalho */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    /* Hero / Cabeçalho */
     header {
       text-align: center;
-      padding: 3rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top, rgba(192, 132, 252, 0.08), transparent 70%);
+      padding: 36px 24px;
+      background: linear-gradient(145deg, #181a22 0%, #13141a 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
     }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 380px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
     .avatar {
-      width: 135px;
-      height: 135px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--lilac);
-      box-shadow: 0 0 25px rgba(192, 132, 252, 0.25);
-      margin-bottom: 1.2rem;
+      box-shadow: 0 0 24px rgba(192, 132, 252, 0.25);
+      margin-bottom: 16px;
     }
-    header h1 { font-size: 2.3rem; margin-bottom: 0.3rem; letter-spacing: -0.5px; }
-    .subtitle { color: var(--lilac); font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem; }
-    .bio { max-width: 650px; margin: 0 auto 1.5rem; color: var(--muted); font-size: 0.98rem; }
 
-    .header-links { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
-    .header-btn {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 0.45rem 1.1rem;
-      border-radius: 20px;
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--lilac);
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: all 0.2s;
+      text-decoration: none;
+      color: var(--text-primary);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
     }
-    .header-btn:hover { border-color: var(--lilac); color: var(--lilac); }
+
+    .btn-link:hover {
+      border-color: var(--lilac);
+      background-color: var(--lilac-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-link i {
+      color: var(--lilac);
+    }
 
     /* Seções */
-    section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.45rem; margin-bottom: 1.4rem; color: var(--lilac); display: flex; align-items: center; gap: 0.5rem; }
-
-    /* Habilidades */
-    .skills { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .skill-badge {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      color: var(--text);
-      transition: border-color 0.2s;
+    section {
+      margin-bottom: 44px;
     }
-    .skill-badge:hover { border-color: var(--lilac); }
 
-    /* Projetos */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; }
-    .card {
-      background: var(--card);
-      padding: 1.6rem;
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--lilac);
+      font-size: 1.1rem;
+    }
+
+    /* Ferramentas e Tecnologias */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .skill-badge:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .skill-badge i,
+    .skill-badge svg {
+      font-size: 1.2rem;
+      width: 20px;
+      height: 20px;
+      color: var(--lilac);
+    }
+
+    /* Grid de Dashboards Power BI (com imagem) */
+    .dashboards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .dash-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+
+    .dash-card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-4px);
+    }
+
+    .dash-thumb {
+      width: 100%;
+      height: 175px;
+      background-color: #0e0f13;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dash-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .dash-card:hover .dash-thumb img {
+      transform: scale(1.03);
+    }
+
+    .dash-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dash-body h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .dash-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    /* Grid de Projetos de Dados (estilo original) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      transition: all 0.25s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--lilac); background: var(--card-hover); }
-    .card h3 { margin-bottom: 0.6rem; font-size: 1.15rem; color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.1rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.3rem; }
-    .tag {
-      background: var(--lilac-soft);
-      color: var(--lilac);
-      padding: 0.22rem 0.65rem;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      color: #121318;
-      background: var(--lilac);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-align: center;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: var(--lilac-strong); color: #fff; }
 
-    /* Rodapé */
-    footer { text-align: center; padding-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
-    footer a { color: var(--lilac); text-decoration: none; margin: 0 0.8rem; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+    .project-card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .project-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--lilac-soft);
+      color: var(--lilac);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--lilac-soft);
+      color: var(--lilac);
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--lilac);
+      text-decoration: none;
+      margin-top: auto;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Formação */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .edu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .edu-card h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .edu-card span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--lilac);
+      font-weight: 500;
+    }
+
+    .edu-card small {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.65rem;
+      }
+      .container {
+        padding: 28px 16px 48px;
+      }
+    }
   </style>
 </head>
 <body>
+
   <div class="container">
+    <!-- Cabeçalho / Apresentação -->
     <header>
-      <img class="avatar" src="https://github.com/Grazidev4.png" alt="Foto de Grazielle Silva">
-      <h1>Grazielle Silva</h1>
-      <p class="subtitle">Análise de Dados | Python • SQL • Excel</p>
-      <div class="bio">
-        Estudante de Análise e Desenvolvimento de Sistemas (UniCesumar) e participante do bootcamp de Análise de Dados na Generation Brasil. Em transição de carreira para a área de dados, transformando informações brutas em análises claras e soluções práticas.
-      </div>
-      <div class="header-links">
-        <a class="header-btn" href="https://github.com/Grazidev4" target="_blank">GitHub</a>
-        <a class="header-btn" href="https://www.linkedin.com/in/grazielle-silva4/" target="_blank">LinkedIn</a>
-        <a class="header-btn" href="mailto:grazielle.silva.data@gmail.com">E-mail</a>
+      <img
+        src="https://github.com/Grazidev4.png"
+        alt="Foto de Graziele Silva"
+        class="avatar"
+      />
+      <h1>Graziele Silva</h1>
+      <p class="subtitle">Análise de Dados | Python • SQL • Excel • Power BI</p>
+      <p class="bio">
+        Estudante de Análise e Desenvolvimento de Sistemas e participante de Análise de Dados na
+        Generation Brasil. Em transição de carreira para a área de dados, transformando informações
+        brutas em análises claras e soluções práticas.
+      </p>
+
+      <div class="social-links">
+        <a href="https://github.com/Grazidev4" target="_blank" rel="noopener noreferrer" class="btn-link">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/grazielle-silva-santos" target="_blank" rel="noopener noreferrer" class="btn-link">
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="mailto:grazielle.santos.dados@gmail.com" class="btn-link">
+          <i class="fa-solid fa-envelope"></i> E-mail
+        </a>
       </div>
     </header>
 
+    <!-- Ferramentas e Tecnologias (com ícones) -->
     <section>
-      <h2>🛠️ Ferramentas & Tecnologias</h2>
-      <div class="skills">
-        <span class="skill-badge">Python</span>
-        <span class="skill-badge">Pandas</span>
-        <span class="skill-badge">SQL</span>
-        <span class="skill-badge">Excel</span>
-        <span class="skill-badge">Jupyter Notebook</span>
-        <span class="skill-badge">Estatística Descritiva</span>
-        <span class="skill-badge">JSON</span>
-        <span class="skill-badge">Git & GitHub</span>
-        <span class="skill-badge">Linux</span>
-        <span class="skill-badge">HTML & CSS</span>
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-toolbox"></i> Ferramentas e Tecnologias</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-badge">
+          <i class="fa-solid fa-chart-column"></i> Power BI
+        </div>
+        <div class="skill-badge">
+          <i class="fa-solid fa-file-excel"></i> Excel
+        </div>
+        <div class="skill-badge">
+          <i class="devicon-python-plain"></i> Python
+        </div>
+        <div class="skill-badge">
+          <i class="devicon-pandas-plain"></i> Pandas
+        </div>
+        <div class="skill-badge">
+          <i class="fa-solid fa-database"></i> SQL
+        </div>
+        <div class="skill-badge">
+          <i class="devicon-git-plain"></i> Git
+        </div>
+        <div class="skill-badge">
+          <i class="devicon-github-original"></i> GitHub
+        </div>
+        <div class="skill-badge">
+          <i class="devicon-linux-plain"></i> Linux
+        </div>
       </div>
     </section>
 
+    <!-- Dashboards em Power BI -->
     <section>
-      <h2>📊 Projetos em Destaque</h2>
-      <div class="grid">
-        <div class="card">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Dashboards em Power BI</h2>
+        <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
+          Ver repositório completo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="dashboards-grid">
+        <!-- Dashboard 1: Streaming -->
+        <article class="dash-card">
+          <div class="dash-thumb">
+            <img src="streaming.png" alt="Dashboard Análise de Consumo — Plataforma de Streaming" />
+          </div>
+          <div class="dash-body">
+            <h3>Análise de Consumo — Streaming</h3>
+            <p>
+              Painel estatístico sobre comportamento de assinantes (55 mil sessões), analisando tempo
+              médio, mediana, desvio padrão e audiência por dispositivo, plano e gênero.
+            </p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Estatística</span>
+            </div>
+            <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
+              Ver análise e documentação <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Dashboard 2: Brasil em Rota -->
+        <article class="dash-card">
+          <div class="dash-thumb">
+            <img src="brasil-em-rota.png" alt="Dashboard Brasil em Rota — Análise de Desempenho Turístico" />
+          </div>
+          <div class="dash-body">
+            <h3>Brasil em Rota — Desempenho Turístico</h3>
+            <p>
+              Monitoramento de receita (R$ 2 Mi), volume de visitas (42 mil) e índice de satisfação
+              por região, com blocos executivos de diagnóstico e recomendações estratégicas.
+            </p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Storytelling</span>
+            </div>
+            <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
+              Ver análise e documentação <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Dashboard 3: Livraria Horizonte -->
+        <article class="dash-card">
+          <div class="dash-thumb">
+            <img src="livraria.png" alt="Dashboard Livraria Horizonte — Análise do Catálogo de Livros" />
+          </div>
+          <div class="dash-body">
+            <h3>Livraria Horizonte — Catálogo de Livros</h3>
+            <p>
+              Análise de precificação média (R$ 23,64), categorização entre obras recentes e clássicas,
+              composição por gênero pós-2010 e ranking de títulos acima de R$ 15,00.
+            </p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Filtros Visuais</span>
+            </div>
+            <a href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer" class="card-link">
+              Ver análise e documentação <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projetos de Dados & Automação -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-folder-open"></i> Projetos em Excel & Python</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Projeto 1: GoInvest -->
+        <article class="project-card">
           <div>
-            <h3>GoInvest — Planejamento de FIIs</h3>
-            <p>Planilha estruturada para organização, acompanhamento e simulação de investimentos em Fundos Imobiliários, focada em apoio à tomada de decisão.</p>
+            <div class="project-top">
+              <div class="project-icon">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+            </div>
+            <h3>GoInvest — Planejador de Investimentos</h3>
+            <p>
+              Planilha interativa em Excel para simulação de patrimônio e dividendos em FIIs, usando
+              funções financeiras (VF), PROCV com chave composta e gráficos dinâmicos por perfil.
+            </p>
+          </div>
+          <div>
             <div class="tags">
               <span class="tag">Excel</span>
-              <span class="tag">Análise Financeira</span>
-              <span class="tag">Modelagem</span>
+              <span class="tag">Modelagem Financeira</span>
+              <span class="tag">PROCV & VF</span>
             </div>
+            <a href="https://github.com/Grazidev4/GoInvest" target="_blank" rel="noopener noreferrer" class="card-link">
+              Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
           </div>
-          <a class="btn" href="https://github.com/Grazidev4/GoInvest" target="_blank">Ver no GitHub</a>
-        </div>
+        </article>
 
-        <div class="card">
+        <!-- Projeto 2: Gerenciador de Despesas Python -->
+        <article class="project-card">
           <div>
-            <h3>Gerenciador de Despesas Pessoais</h3>
-            <p>Aplicação em linha de comando (CLI) desenvolvida em Python para registro, edição, exclusão e cálculo automático de despesas com persistência em JSON.</p>
+            <div class="project-top">
+              <div class="project-icon">
+                <i class="fa-brands fa-python"></i>
+              </div>
+            </div>
+            <h3>Controle Financeiro & Categorização (Python)</h3>
+            <p>
+              Aplicação desenvolvida em Python para registro, consolidação por categoria e cálculo de
+              indicadores de despesas pessoais, com armazenamento estruturado em JSON.
+            </p>
+          </div>
+          <div>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">JSON</span>
-              <span class="tag">Manipulação de Dados</span>
+              <span class="tag">Lógica & Estruturação</span>
             </div>
+            <a href="https://github.com/Grazidev4" target="_blank" rel="noopener noreferrer" class="card-link">
+              Ver no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
           </div>
-          <a class="btn" href="https://github.com/Grazidev4/GERENCIADOR-DE-DESPESAS" target="_blank">Ver no GitHub</a>
-        </div>
+        </article>
+      </div>
+    </section>
 
-        <div class="card">
-          <div>
-            <h3>Sistema de Gestão de Estoque</h3>
-            <p>Aplicação web desenvolvida em Python com interface em HTML/CSS para controle de entrada, saída e armazenamento estruturado de produtos em JSON.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">HTML & CSS</span>
-              <span class="tag">JSON</span>
-            </div>
-          </div>
-          <a class="btn" href="https://github.com/Grazidev4/gestao-estoque-python" target="_blank">Ver no GitHub</a>
+    <!-- Formação -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Formação</h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+          <span>UniCesumar</span>
+          <small>Em andamento • Previsão de conclusão: 12/2028</small>
+        </div>
+        <div class="edu-card">
+          <h3>Bootcamp — Análise de Dados</h3>
+          <span>Generation Brasil</span>
+          <small>SQL, Python, Excel, Power BI e Projetos Práticos</small>
         </div>
       </div>
     </section>
 
     <footer>
-      <p>Buscando oportunidade de estágio em Análise de Dados</p>
-      <div style="margin-top: 0.8rem;">
-        <a href="https://github.com/Grazidev4" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/grazielle-silva4/" target="_blank">LinkedIn</a>
-        <a href="mailto:grazielle.silva.data@gmail.com">grazielle.silva.data@gmail.com</a>
-      </div>
+      <p>Desenvolvido por Graziele Silva • Portfólio de Análise de Dados</p>
     </footer>
   </div>
+
 </body>
 </html>
