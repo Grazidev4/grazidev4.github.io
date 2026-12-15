@@ -1,170 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grazielle Santos | Portfólio de Análise de Dados</title>
-  <style>
-    :root {
-      --bg: #121318;
-      --card: #1c1e26;
-      --card-hover: #242731;
-      --border: #2e3240;
-      --text: #f4f4f6;
-      --muted: #a1a6b8;
-      --lilac: #c084fc;
-      --lilac-strong: #a855f7;
-      --lilac-soft: rgba(192, 132, 252, 0.14);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 920px; margin: 0 auto; }
-
-    /* Cabeçalho */
-    header {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top, rgba(192, 132, 252, 0.08), transparent 70%);
-    }
-    .avatar {
-      width: 135px;
-      height: 135px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--lilac);
-      box-shadow: 0 0 25px rgba(192, 132, 252, 0.25);
-      margin-bottom: 1.2rem;
-    }
-    header h1 { font-size: 2.3rem; margin-bottom: 0.3rem; letter-spacing: -0.5px; }
-    .subtitle { color: var(--lilac); font-weight: 600; font-size: 1.1rem; margin-bottom: 1rem; }
-    .bio { max-width: 650px; margin: 0 auto 1.5rem; color: var(--muted); font-size: 0.98rem; }
-
-    .header-links { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
-    .header-btn {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 0.45rem 1.1rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-    .header-btn:hover { border-color: var(--lilac); color: var(--lilac); }
-
-    /* Seções */
-    section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.45rem; margin-bottom: 1.4rem; color: var(--lilac); display: flex; align-items: center; gap: 0.5rem; }
-
-    /* Habilidades */
-    .skills { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .skill-badge {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      color: var(--text);
-      transition: border-color 0.2s;
-    }
-    .skill-badge:hover { border-color: var(--lilac); }
-
-    /* Projetos */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; }
-    .card {
-      background: var(--card);
-      padding: 1.6rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); border-color: var(--lilac); background: var(--card-hover); }
-    .card h3 { margin-bottom: 0.6rem; font-size: 1.15rem; color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.1rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.3rem; }
-    .tag {
-      background: var(--lilac-soft);
-      color: var(--lilac);
-      padding: 0.22rem 0.65rem;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      color: #121318;
-      background: var(--lilac);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-align: center;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: var(--lilac-strong); color: #fff; }
-
-    /* Rodapé */
-    footer { text-align: center; padding-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
-    footer a { color: var(--lilac); text-decoration: none; margin: 0 0.8rem; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <!-- Para usar a foto do LinkedIn, suba a foto no repositório como perfil.jpg e troque o src abaixo para "perfil.jpg" -->
-      <img class="avatar" src="https://github.com/Grazidev4.png" alt="Foto de Grazielle Santos">
-      <h1>Grazielle Santos</h1>
-      <p class="subtitle">Análise de Dados | Python • SQL • Excel</p>
-      <div class="bio">
-        Estudante de Análise e Desenvolvimento de Sistemas (UniCesumar) e participante do bootcamp de Análise de Dados na Generation Brasil. Em transição de carreira para a área de dados, transformando informações brutas em análises claras e soluções práticas.
-      </div>
-      <div class="header-links">
-        <a class="header-btn" href="https://github.com/Grazidev4" target="_blank">GitHub</a>
-        <a class="header-btn" href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
-        <a class="header-btn" href="mailto:seuemail@exemplo.com">Contato</a>
-      </div>
-    </header>
-
-    <section>
-      <h2>🛠️ Ferramentas & Tecnologias</h2>
-      <div class="skills">
-        <span class="skill-badge">Python</span>
-        <span class="skill-badge">Pandas</span>
-        <span class="skill-badge">SQL</span>
-        <span class="skill-badge">Excel</span>
-        <span class="skill-badge">Jupyter Notebook</span>
-        <span class="skill-badge">Estatística Descritiva</span>
-        <span class="skill-badge">JSON</span>
-        <span class="skill-badge">Git & GitHub</span>
-        <span class="skill-badge">Linux</span>
-        <span class="skill-badge">HTML & CSS</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>📊 Projetos em Destaque</h2>
       <div class="grid">
-        <div class="card">
-          <div>
-            <h3>Análises Estatísticas & SQL (Generation Brasil)</h3>
-            <p>Conjunto de análises exploratórias, cálculos estatísticos em Python e consultas estruturadas em SQL desenvolvidas ao longo do bootcamp de Análise de Dados.</p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Jupyter Notebook</span>
-              <span class="tag">Estatística</span>
-            </div>
-          </div>
-          <a class="btn" href="https://github.com/Grazidev4/generation_brasil" target="_blank">Ver no GitHub</a>
-        </div>
-
         <div class="card">
           <div>
             <h3>GoInvest — Planejamento de FIIs</h3>
@@ -193,28 +27,16 @@
 
         <div class="card">
           <div>
-            <h3>Análise Estatística em Python</h3>
-            <p>Estudo prático com notebooks interativos aplicando conceitos de estatística descritiva, tratamento e interpretação de conjuntos de dados.</p>
+            <h3>Sistema de Gestão de Estoque</h3>
+            <p>Aplicação web desenvolvida em Python com interface em HTML/CSS para controle de entrada, saída e armazenamento estruturado de produtos em JSON.</p>
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">Pandas</span>
-              <span class="tag">Jupyter</span>
+              <span class="tag">HTML & CSS</span>
+              <span class="tag">JSON</span>
             </div>
           </div>
-          <a class="btn" href="https://github.com/Grazidev4/01_estatistica" target="_blank">Ver no GitHub</a>
+          <a class="btn" href="https://github.com/Grazidev4/gestao-estoque-python" target="_blank">Ver no GitHub</a>
         </div>
       </div>
-    </section>
 
-    <footer>
-      <p>Buscando oportunidade de estágio em Análise de Dados</p>
-      <div style="margin-top: 0.8rem;">
-        <a href="https://github.com/Grazidev4" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
-        <a href="mailto:seuemail@exemplo.com">E-mail</a>
-      </div>
-    </footer>
-  </div>
-</body>
-</html>
 
