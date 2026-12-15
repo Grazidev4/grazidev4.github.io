@@ -377,4 +377,254 @@
       .nav-links { gap: 13px; }
       .nav-links a { font-size: .75rem; }
       .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
-      .hero { padding: 30px 20px; border-radius
+      .hero { padding: 30px 20px; border-radius: 20px; margin-bottom: 58px; }
+      section { margin-bottom: 58px; }
+      .project-grid, .mini-projects { grid-template-columns: 1fr; }
+      .project-content p { min-height: 0; }
+      .panel { padding: 20px; }
+      .tech-card { min-height: 88px; padding: 13px; gap: 9px; }
+      .tech-icon { font-size: 1.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio">grazi<span>.</span>dev</a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero" id="inicio">
+      <div class="hero-text">
+        <div class="eyebrow">Portfólio • Análise de Dados</div>
+        <h1>Olá, eu sou<br /><span>Graziele Silva.</span></h1>
+        <p class="hero-role">Transformando dados em informações e insights.</p>
+        <p class="hero-copy">
+          Estudante de Análise e Desenvolvimento de Sistemas e participante do bootcamp de
+          Análise de Dados da Generation Brasil. Estou desenvolvendo minhas habilidades em
+          análise, visualização e interpretação de dados para apoiar decisões.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projetos"><i class="fa-solid fa-chart-line"></i> Explorar projetos</a>
+          <a class="button" href="https://github.com/Grazidev4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/grazielle-silva-santos" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-ring">
+          <img class="hero-photo" src="https://github.com/Grazidev4.png" alt="Foto de Graziele Silva" />
+        </div>
+        <div class="photo-note"><i class="fa-solid fa-database"></i> Data Analytics</div>
+      </div>
+    </header>
+
+    <section id="sobre">
+      <div class="section-heading">
+        <div class="section-kicker">Um pouco sobre mim</div>
+        <h2 class="section-title">Dados, curiosidade e aprendizado contínuo.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel about-text">
+          <p>
+            Sou estudante de Análise e Desenvolvimento de Sistemas e estou construindo minha
+            trajetória na área de dados. Gosto de entender problemas, organizar informações e
+            transformar números em visualizações que facilitem a compreensão.
+          </p>
+          <p>
+            Nos meus projetos práticos, venho explorando ferramentas como Power BI, Excel,
+            Python e SQL, desenvolvendo desde análises e indicadores até dashboards e pequenas
+            aplicações para trabalhar com dados.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="focus-list">
+            <div class="focus-item"><i class="fa-solid fa-chart-column"></i><span>Visualização de dados e dashboards</span></div>
+            <div class="focus-item"><i class="fa-solid fa-magnifying-glass-chart"></i><span>Análise exploratória e interpretação</span></div>
+            <div class="focus-item"><i class="fa-solid fa-broom"></i><span>Organização e preparação de dados</span></div>
+            <div class="focus-item"><i class="fa-solid fa-code"></i><span>Programação e consultas para análise</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="section-heading">
+        <div class="section-kicker">Meu trabalho</div>
+        <h2 class="section-title">Projetos em destaque</h2>
+        <p class="section-description">Alguns projetos práticos em que aplico ferramentas de dados para explorar informações, construir indicadores e comunicar resultados.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-image">
+            <img src="streaming.png" alt="Prévia do dashboard de análise de consumo de streaming" loading="lazy" />
+            <span class="image-label">Business Intelligence</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta"><i class="fa-solid fa-chart-pie"></i> POWER BI</div>
+            <h3>Análise de Consumo — Streaming</h3>
+            <p>
+              Dashboard sobre o comportamento de assinantes, explorando duração das sessões,
+              padrões de visualização e preferências por dispositivo, plano e gênero.
+            </p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Estatística</span></div>
+            <a class="project-link" href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="brasil-em-rota.png" alt="Prévia do dashboard Brasil em Rota" loading="lazy" />
+            <span class="image-label">Análise de desempenho</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta"><i class="fa-solid fa-map-location-dot"></i> POWER BI</div>
+            <h3>Brasil em Rota — Desempenho Turístico</h3>
+            <p>
+              Análise de receita, volume de visitas e satisfação por região, com indicadores
+              e observações para apoiar a interpretação dos resultados.
+            </p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Storytelling</span></div>
+            <a class="project-link" href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="livraria.png" alt="Prévia do dashboard Livraria Horizonte" loading="lazy" />
+            <span class="image-label">Análise de catálogo</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta"><i class="fa-solid fa-book-open"></i> POWER BI</div>
+            <h3>Livraria Horizonte — Catálogo de Livros</h3>
+            <p>
+              Exploração de preços, gêneros e períodos de publicação para compreender a
+              composição do catálogo e destacar informações relevantes.
+            </p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Filtros visuais</span></div>
+            <a class="project-link" href="https://github.com/Grazidev4/dashboards-power-bi" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="goinvest.png" alt="Imagem ilustrativa do projeto GoInvest" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/900x506/191b23/c084fc?text=GoInvest+%7C+Excel';" />
+            <span class="image-label">Planilhas e indicadores</span>
+          </div>
+          <div class="project-content">
+            <div class="project-meta"><i class="fa-solid fa-file-excel"></i> EXCEL</div>
+            <h3>GoInvest — Planejador de Investimentos</h3>
+            <p>
+              Planilha interativa para simulação de patrimônio e dividendos, com funções
+              financeiras, consultas e gráficos para explorar cenários.
+            </p>
+            <div class="tags"><span class="tag">Excel</span><span class="tag">Funções financeiras</span><span class="tag">Gráficos</span></div>
+            <a class="project-link" href="https://github.com/Grazidev4/GoInvest" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="outros-projetos">
+      <div class="section-heading">
+        <div class="section-kicker">Prática e desenvolvimento</div>
+        <h2 class="section-title">Outros projetos</h2>
+        <p class="section-description">Projetos que complementam minha prática com programação, organização e manipulação de informações.</p>
+      </div>
+      <div class="mini-projects">
+        <article class="mini-card">
+          <div class="mini-icon"><i class="fa-brands fa-python"></i></div>
+          <div>
+            <h3>Controle Financeiro & Categorização</h3>
+            <p>Aplicação em Python para registrar despesas, consolidar valores por categoria e calcular indicadores, com armazenamento em JSON.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">JSON</span></div>
+            <a class="project-link" href="https://github.com/Grazidev4?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar repositórios <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+        <article class="mini-card">
+          <div class="mini-icon"><i class="fa-solid fa-database"></i></div>
+          <div>
+            <h3>Estudos e práticas em SQL</h3>
+            <p>Espaço para reunir consultas, exercícios e projetos de banco de dados conforme eu avanço nos estudos de SQL e MySQL.</p>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span></div>
+            <a class="project-link" href="https://github.com/Grazidev4?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tecnologias">
+      <div class="section-heading">
+        <div class="section-kicker">Caixa de ferramentas</div>
+        <h2 class="section-title">Tecnologias e ferramentas</h2>
+        <p class="section-description">Ferramentas que utilizo ou estudo na minha jornada em análise de dados.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><i class="tech-icon fa-solid fa-chart-column"></i><div><strong>Power BI</strong><small>Dashboards e visualização</small></div></div>
+        <div class="tech-card"><i class="tech-icon fa-solid fa-file-excel"></i><div><strong>Excel</strong><small>Planilhas e indicadores</small></div></div>
+        <div class="tech-card"><i class="tech-icon devicon-python-plain"></i><div><strong>Python</strong><small>Programação e análise</small></div></div>
+        <div class="tech-card"><i class="tech-icon devicon-pandas-plain"></i><div><strong>Pandas</strong><small>Manipulação de dados</small></div></div>
+        <div class="tech-card"><i class="tech-icon fa-solid fa-database"></i><div><strong>SQL / MySQL</strong><small>Consultas e bancos de dados</small></div></div>
+        <div class="tech-card"><i class="tech-icon devicon-git-plain"></i><div><strong>Git</strong><small>Versionamento</small></div></div>
+        <div class="tech-card"><i class="tech-icon devicon-github-original"></i><div><strong>GitHub</strong><small>Projetos e documentação</small></div></div>
+        <div class="tech-card"><i class="tech-icon devicon-linux-plain"></i><div><strong>Linux</strong><small>Ambiente de desenvolvimento</small></div></div>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="section-heading">
+        <div class="section-kicker">Minha trajetória</div>
+        <h2 class="section-title">Formação</h2>
+      </div>
+      <div class="education-list">
+        <article class="education-item">
+          <div class="education-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+            <strong>UniCesumar</strong>
+            <p>Em andamento • Previsão de conclusão: dezembro de 2028</p>
+          </div>
+        </article>
+        <article class="education-item">
+          <div class="education-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <div>
+            <h3>Bootcamp — Análise de Dados</h3>
+            <strong>Generation Brasil</strong>
+            <p>Formação prática em SQL, Python, Excel, Power BI e projetos de análise de dados.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="contact-panel">
+        <div class="section-kicker">Vamos conversar?</div>
+        <h2 class="section-title">Conecte-se comigo</h2>
+        <p>Estou construindo minha trajetória na área de dados e aberta a conexões, trocas de conhecimento e oportunidades de aprendizado.</p>
+        <div class="contact-actions">
+          <a class="button primary" href="mailto:grazielle.santos.dados@gmail.com"><i class="fa-solid fa-envelope"></i> Enviar e-mail</a>
+          <a class="button" href="https://www.linkedin.com/in/grazielle-silva-santos" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a class="button" href="https://github.com/Grazidev4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Desenvolvido por <span>Graziele Silva</span> • Portfólio de Análise de Dados</p>
+    </footer>
+  </main>
+</body>
+</html>
